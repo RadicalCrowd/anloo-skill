@@ -2,11 +2,11 @@
 name: anloo
 description: Audits daily agent workflow documentation (.md, .txt, project info, SOPs) to pinpoint weaknesses where an LLM agent is doing repetitive, visual, or token-heavy work, then takes the agent out of the loop by replacing those steps with automated background scripts, specialized local models, and local small LLMs.
 commands:
-  - //anloo draft <target_scope>
-  - //anloo run [plan_path]
+  - /anloo draft <target_scope>
+  - /anloo run [plan_path]
 ---
 
-# Skill: Anloo (`//anloo`)
+# Skill: Anloo (`/anloo`)
 
 ## Core Philosophy: Agent-Out-of-the-Loop (AOOTL) for Daily Workflows
 Traditional automation talks about *Human-on-the-Loop* or *Human-out-of-the-Loop*. **Anloo** applies the same principle to AI agents: **Agent-Out-of-the-Loop (AOOTL)**.
@@ -47,20 +47,20 @@ When auditing daily workflows, always hunt for these five core weaknesses:
 
 ## Command Router & Strict Guardrails
 
-### 1. `//anloo draft <target_scope>`
+### 1. `/anloo draft <target_scope>`
 * **Delegate to**: `skills/anloo/draft/SKILL.md`
 * **MANDATORY ARGUMENT RULE**: This command **CAN NEVER** be executed without an argument.
-  * If the user runs `//anloo draft` with no argument:
+  * If the user runs `/anloo draft` with no argument:
     * **STOP IMMEDIATELY.** Do not scan anything. Do not assume `.` as a default.
     * Respond with:
-      > **Error:** `//anloo draft` requires a target argument. Please specify a workflow doc, `.md`/`.txt` folder, or project description to audit.
+      > **Error:** `/anloo draft` requires a target argument. Please specify a workflow doc, `.md`/`.txt` folder, or project description to audit.
       >
       > **Examples:**
-      > - `//anloo draft ./workflows/`
-      > - `//anloo draft ./README.md`
-      > - `//anloo draft "TikTok Shop daily workflow docs"`
+      > - `/anloo draft ./workflows/`
+      > - `/anloo draft ./README.md`
+      > - `/anloo draft "TikTok Shop daily workflow docs"`
 
-### 2. `//anloo run [plan_path]`
+### 2. `/anloo run [plan_path]`
 * **Delegate to**: `skills/anloo/run/SKILL.md`
 * **Purpose**: Reads the approved items in `./.anloo/draft-plan.md`, builds all background scripts and specialized/small local model workers, tests them safely in dry-run/sandbox mode, updates the workflow `.md`/`.txt` instructions to take the agent out of the loop, and reports the token and workload savings.
 

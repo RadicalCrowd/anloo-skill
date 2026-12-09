@@ -1,4 +1,4 @@
-# Anloo Skill (`//anloo`)
+# Anloo Skill (`/anloo`)
 
 > **Heads up:** This skill is **strictly for workflow optimization and workflow review** (Agent-Out-of-the-Loop). It reads your `.md`, `.txt`, SOPs, and workflow docs to catch places where your AI agent is wasting tokens on repetetive or visual tasks. It is **not** meant for general app codebase refactoring or scanning raw source code.
 
@@ -16,7 +16,7 @@ Install the Anloo skill from https://github.com/RadicalCrowd/anloo-skill into my
    - `anloo/SKILL.md` <- `anloo_root_skill.md`
    - `anloo/draft/SKILL.md` <- `anloo_draft_skill.md`
    - `anloo/run/SKILL.md` <- `anloo_run_skill.md`
-4. Verify `anloo/SKILL.md` references `draft/SKILL.md` and `run/SKILL.md` properly for your skills path, clean up any temporary clone, and confirm the `//anloo draft <target_scope>` and `//anloo run [plan_path]` commands are ready.
+4. Verify `anloo/SKILL.md` references `draft/SKILL.md` and `run/SKILL.md` properly for your skills path, clean up any temporary clone, and confirm the `/anloo draft <target_scope>` and `/anloo run [plan_path]` commands are ready.
 ```
 
 ---
@@ -31,13 +31,13 @@ Most AI agent setups keep the model *in-the-loop* for daily chores—opening bro
 
 Using Anloo is basically a two-step loop:
 
-### 1. Audit your workflow docs (`//anloo draft`)
+### 1. Audit your workflow docs (`/anloo draft`)
 Point Anloo at a workflow folder, a `.md` / `.txt` file, or a project SOP. **(Note: you must pass a target—it wont guess `.` for you.)**
 
 ```bash
-//anloo draft ./workflows/
+/anloo draft ./workflows/
 # or
-//anloo draft ./README.md
+/anloo draft ./README.md
 ```
 
 Anloo scans **only documentation** (never your actual source code), detects enviroment tools (`python3`, `ollama`, `playwright`, etc.), and writes a reviewable plan to `./.anloo/draft-plan.md`.
@@ -47,13 +47,13 @@ Open `./.anloo/draft-plan.md` and toggle the checkboxes:
 - `[x]` = approve Anloo to build the background script / local worker
 - `[ ]` = skip for now
 
-### 3. Build, test & detach the agent (`//anloo run`)
+### 3. Build, test & detach the agent (`/anloo run`)
 Once you're happy with the plan, run:
 
 ```bash
-//anloo run
+/anloo run
 # or pass a custom plan path:
-//anloo run ./.anloo/draft-plan.md
+/anloo run ./.anloo/draft-plan.md
 ```
 
 Anloo will:
@@ -77,7 +77,7 @@ Every single day, your primary agent follows the doc step-by-step:
 5. **Cost:** ~15,000–30,000 vision & reasoning tokens *per video*, plus occassional failures whenever a UI popup changes.
 
 ### After (Anloo / Agent-Out-of-the-Loop)
-After running `//anloo draft ./workflows/` and `//anloo run`:
+After running `/anloo draft ./workflows/` and `/anloo run`:
 1. Anloo builds `scripts/anloo/tiktok_video_uploader.py` (headless Playwright / API + optional folder watcher on `./videos/ready/`).
 2. Your `workflows/tiktok_shop.md` is updated to tell the agent: *"Do NOT open a browser or take screenshots. Drop ready videos in `./videos/ready/` or run the uploader script and read only the 1-line JSON status."*
 3. When triggered, the script handles retries internally and returns **only**:
@@ -103,6 +103,6 @@ Anloo always tries to fix weaknesses at the cheapest, most autonomous tier first
 
 ## What's in This Repo
 
-- `anloo_root_skill.md` — Core Anloo (`//anloo`) philosophy, the 4 Anloo Laws, weakness taxonomy, and command router
-- `anloo_draft_skill.md` — `//anloo draft <target_scope>` (docs-only workflow review & draft plan generator)
-- `anloo_run_skill.md` — `//anloo run [plan_path]` (builds & dry-run tests scripts/workers, updates workflow docs)
+- `anloo_root_skill.md` — Core Anloo (`/anloo`) philosophy, the 4 Anloo Laws, weakness taxonomy, and command router
+- `anloo_draft_skill.md` — `/anloo draft <target_scope>` (docs-only workflow review & draft plan generator)
+- `anloo_run_skill.md` — `/anloo run [plan_path]` (builds & dry-run tests scripts/workers, updates workflow docs)

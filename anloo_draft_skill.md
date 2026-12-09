@@ -2,10 +2,10 @@
 name: anloo-draft
 description: Reads ONLY .md, .txt, and project/workflow description files within a specified scope to diagnose daily agent workflow weaknesses and draft an Anloo optimization plan.
 parent_skill: anloo
-command: //anloo draft <target_scope>
+command: /anloo draft <target_scope>
 ---
 
-# Skill: `//anloo draft <target_scope>`
+# Skill: `/anloo draft <target_scope>`
 
 ## Step 0: Argument Verification (Hard Gate)
 Before reading any files, verify that `<target_scope>` was explicitly supplied by the user.
@@ -84,4 +84,4 @@ Use descriptive, deterministic slugs (e.g., `tiktok-video-uploader`) instead of 
 ---
 
 ## Step 4: Handoff to User
-Present a concise summary of the workflow weaknesses found in the `.md`/`.txt` files, remind the user they can toggle `[x]` / `[ ]` checkboxes in `./.anloo/draft-plan.md` (especially for background cron/watcher triggers), and invite them to run `//anloo run` when ready.
+Present a concise summary of the workflow weaknesses found in the `.md`/`.txt` files, remind the user they can toggle `[x]` / `[ ]` checkboxes in `./.anloo/draft-plan.md` (especially for background cron/watcher triggers), and invite them to run `/anloo run` when ready.

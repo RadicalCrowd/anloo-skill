@@ -2,14 +2,14 @@
 name: anloo-run
 description: Builds approved background workflow scripts and local specialized/small model workers from the draft plan, verifies them safely in dry-run mode, updates workflow .md/.txt instructions to take the agent out of the loop, and reports verified token and workload savings.
 parent_skill: anloo
-command: //anloo run [plan_path]
+command: /anloo run [plan_path]
 ---
 
-# Skill: `//anloo run [plan_path]`
+# Skill: `/anloo run [plan_path]`
 
 ## Step 1: Load Plan, Safety Checks & Git Hygiene
 1. Read `[plan_path]` (default: `./.anloo/draft-plan.md`).
-   - If missing, halt immediately and instruct the user to run `//anloo draft <target_scope>` first.
+   - If missing, halt immediately and instruct the user to run `/anloo draft <target_scope>` first.
 2. Parse **ONLY** items marked as approved (`[x]`). Skip any item marked `[ ]`.
 3. **Environment & Safety Setup**:
    - Re-verify required local runtimes/models from the plan before writing scripts.
